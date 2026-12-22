@@ -1,4 +1,4 @@
 interface:
   display_name: "浮生南北·古意今说"
-  short_description: "用白话讲清《浮生南北》的规则和人物经历，写出魏晋词气与趣味"
-  default_prompt: "用 $jin-modern-prose 润色《浮生南北》的文字。规则直说，叙事从人物眼前的处境写起。"
+  short_description: "写《浮生南北》的规则、人物履历与世界广播，随场合选用魏晋妙语"
+  default_prompt: "用 $jin-modern-prose 润色《浮生南北》的文字，规则直说，履历和世界广播遇到贴切的场面再用史书原话。"
