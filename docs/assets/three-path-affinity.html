@@ -1801,9 +1801,9 @@ html&gt;body{padding:0}&lt;/style&gt;
     #three-path-affinity .aff-key { display: inline-block; width: 12px; height: 12px; background: var(--viz-series-1); margin-right: 6px; vertical-align: middle; }
     #three-path-affinity .aff-key.soft { opacity: .25; }
   &lt;/style&gt;
-  &lt;h3&gt;三道相性与诡道&lt;/h3&gt;
+  &lt;h3&gt;三道相性与诡道/无道&lt;/h3&gt;
   &lt;div class=&quot;aff-plot&quot;&gt;
-    &lt;svg class=&quot;aff-svg&quot; role=&quot;img&quot; aria-label=&quot;相性圆盘：角度表示三道倾向，半径表示行为稳定度；圆心为诡道，越靠近圆心越多变。&quot;&gt;&lt;/svg&gt;
+    &lt;svg class=&quot;aff-svg&quot; role=&quot;img&quot; aria-label=&quot;相性圆盘：角度表示三道倾向，半径表示行为稳定度；圆心为诡道/无道，越靠近圆心越多变。&quot;&gt;&lt;/svg&gt;
   &lt;/div&gt;
   &lt;div class=&quot;aff-status&quot; id=&quot;affinity-status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;aff-control&quot;&gt;
@@ -1902,11 +1902,11 @@ html&gt;body{padding:0}&lt;/style&gt;
           node(&#x27;line&#x27;, { x1: cx, y1: cy, x2: endpoint[0], y2: endpoint[1], stroke: &#x27;var(--border)&#x27;, &#x27;stroke-width&#x27;: 1 });
         }
         node(&#x27;circle&#x27;, { cx, cy, r: 3, fill: &#x27;var(--foreground)&#x27; });
-        node(&#x27;text&#x27;, { x: cx, y: selected[1] &lt; cy || stability === 0 ? cy + 24 : cy - 18, &#x27;text-anchor&#x27;: &#x27;middle&#x27;, class: &#x27;strong&#x27; }, &#x27;诡道&#x27;);
+        node(&#x27;text&#x27;, { x: cx, y: selected[1] &lt; cy || stability === 0 ? cy + 24 : cy - 18, &#x27;text-anchor&#x27;: &#x27;middle&#x27;, class: &#x27;strong&#x27; }, &#x27;诡道/无道&#x27;);
         const [px, py] = selected;
         node(&#x27;path&#x27;, { d: `M${px},${py - 8} L${px + 8},${py} L${px},${py + 8} L${px - 8},${py} Z`, fill: &#x27;var(--foreground)&#x27;, stroke: &#x27;var(--background)&#x27;, &#x27;stroke-width&#x27;: 2 });
-        const label = stability === 0 ? &#x27;诡道 · 无固定主道&#x27; : &#x27;倾向：&#x27; + state.label;
-        svg.setAttribute(&#x27;aria-label&#x27;, `${label}，稳定度${stability}，多变度${100 - stability}。圆心为诡道。`);
+        const label = stability === 0 ? &#x27;诡道/无道 · 无固定主道&#x27; : &#x27;倾向：&#x27; + state.label;
+        svg.setAttribute(&#x27;aria-label&#x27;, `${label}，稳定度${stability}，多变度${100 - stability}。圆心为诡道/无道。`);
         range.value = String(current);
         range.disabled = stability === 0;
         range.setAttribute(&#x27;aria-valuetext&#x27;, stability === 0 ? &#x27;圆心无固定取向&#x27; : `${current === 120 ? &#x27;120等于0&#x27; : current}，${state.label}`);
@@ -1929,7 +1929,7 @@ html&gt;body{padding:0}&lt;/style&gt;
       radialRange.addEventListener(&#x27;input&#x27;, () =&gt; { stability = Number(radialRange.value); draw(); });
       function save() {
         if (window.openai &amp;&amp; window.openai.setWidgetState) {
-          window.openai.setWidgetState({ modelContent: { affinity: stability === 0 ? null : current, stability, variability: 100 - stability, classification: stability === 0 ? &#x27;诡道&#x27; : classify(current).label }, privateContent: { lastAngle: current } }).catch(() =&gt; {});
+          window.openai.setWidgetState({ modelContent: { affinity: stability === 0 ? null : current, stability, variability: 100 - stability, classification: stability === 0 ? &#x27;诡道/无道&#x27; : classify(current).label }, privateContent: { lastAngle: current } }).catch(() =&gt; {});
         }
       }
       range.addEventListener(&#x27;change&#x27;, save);
